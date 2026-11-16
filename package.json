@@ -1,0 +1,86 @@
+{
+  "name": "plugin-livelaunch",
+  "version": "1.0.0",
+  "description": "ElizaOS plugin for LiveLaunch: launch, buy, sell, quote and track tokens on the LiveLaunch Solana launchpad (Meteora DBC).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "images"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "elizaos",
+    "elizaos-plugins",
+    "plugin",
+    "solana",
+    "livelaunch",
+    "meteora",
+    "launchpad",
+    "ai-agent"
+  ],
+  "homepage": "https://livelaunch.vercel.app/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/slobaloncar/plugin-livelaunch.git"
+  },
+  "dependencies": {
+    "bs58": "^6.0.0",
+    "livelaunch-sdk": "^1.0.0"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=1.0.0",
+    "@solana/web3.js": "^1.95.0"
+  },
+  "devDependencies": {
+    "@elizaos/core": "1.7.2",
+    "@solana/web3.js": "1.98.2",
+    "@types/node": "^20.0.0",
+    "typescript": "5.5.3"
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "SOLANA_PRIVATE_KEY": {
+        "type": "string",
+        "description": "Agent wallet secret key (base58 or JSON byte array). Needed for launch/buy/sell; reads work without it.",
+        "required": false,
+        "sensitive": true
+      },
+      "SOLANA_RPC_URL": {
+        "type": "string",
+        "description": "RPC to send transactions (default: the LiveLaunch relay).",
+        "required": false
+      },
+      "LIVELAUNCH_API_URL": {
+        "type": "string",
+        "description": "Default https://livelaunch.vercel.app/api/v1",
+        "required": false
+      },
+      "LIVELAUNCH_MAX_SOL_PER_TRADE": {
+        "type": "string",
+        "description": "Safety cap per buy / initial buy in SOL (default 0.5).",
+        "required": false
+      }
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "bugs": {
+    "url": "https://github.com/slobaloncar/plugin-livelaunch/issues"
+  }
+}
