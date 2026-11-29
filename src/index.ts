@@ -5,7 +5,8 @@
  *          LIVELAUNCH_TOKEN_INFO, LIVELAUNCH_LIST_TOKENS
  * Provider: LIVELAUNCH_MARKET (newest launches + fee schedule in the agent's context)
  *
- * Settings: SOLANA_PRIVATE_KEY (optional, needed to trade), SOLANA_RPC_URL, LIVELAUNCH_API_URL,
+ * Settings: SOLANA_PRIVATE_KEY (optional, needed to trade), SOLANA_RPC_URL,
+ *           LIVELAUNCH_API_URL (default https://livelaunch.fun/api/v1),
  *           LIVELAUNCH_MAX_SOL_PER_TRADE (default 0.5).
  */
 import type { Action, HandlerCallback, IAgentRuntime, Memory, Plugin, Provider, State } from '@elizaos/core';
@@ -14,6 +15,9 @@ import bs58 from 'bs58';
 import { LiveLaunchClient, type TokenSummary } from 'livelaunch-sdk';
 
 type Params = Record<string, unknown>;
+
+/** Canonical LiveLaunch API. livelaunch.vercel.app/api/v1 is the same deployment and stays a working alias. */
+const DEFAULT_API_URL = 'https://livelaunch.fun/api/v1';
 
 const setting = (runtime: IAgentRuntime, key: string): string | undefined => {
     const v = runtime.getSetting(key);
@@ -25,7 +29,7 @@ function client(runtime: IAgentRuntime) {
     let c = clients.get(runtime);
     if (!c) {
         const rpc = setting(runtime, 'SOLANA_RPC_URL');
-        c = new LiveLaunchClient({ apiUrl: setting(runtime, 'LIVELAUNCH_API_URL'), connection: rpc ? new Connection(rpc, 'confirmed') : undefined, clientName: 'elizaos' });
+        c = new LiveLaunchClient({ apiUrl: setting(runtime, 'LIVELAUNCH_API_URL') ?? DEFAULT_API_URL, connection: rpc ? new Connection(rpc, 'confirmed') : undefined, clientName: 'elizaos' });
         clients.set(runtime, c);
     }
     return c;
@@ -220,7 +224,7 @@ export const launchTokenAction = action({
         { name: 'initialBuySol', description: 'Creator first buy in SOL', type: 'number' },
         { name: 'streamUrl', description: 'Live stream link', type: 'string' },
     ],
-    examples: [['Launch "Agent Coin" $AGENT with image https://example.com/a.png and buy 0.05 SOL', 'Launched $AGENT: https://livelaunch.vercel.app/launch/…']],
+    examples: [['Launch "Agent Coin" $AGENT with image https://example.com/a.png and buy 0.05 SOL', 'Launched $AGENT: https://livelaunch.fun/launch/…']],
     run: async (runtime, p) => {
         const name = typeof p.name === 'string' ? p.name : undefined;
         const symbol = typeof p.symbol === 'string' ? p.symbol : undefined;

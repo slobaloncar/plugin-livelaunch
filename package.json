@@ -1,6 +1,6 @@
 {
   "name": "plugin-livelaunch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ElizaOS plugin for LiveLaunch: launch, buy, sell, quote and track tokens on the LiveLaunch Solana launchpad (Meteora DBC).",
   "license": "MIT",
   "type": "module",
@@ -32,7 +32,7 @@
     "launchpad",
     "ai-agent"
   ],
-  "homepage": "https://livelaunch.vercel.app/developers",
+  "homepage": "https://livelaunch.fun/developers",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/slobaloncar/plugin-livelaunch.git"
@@ -67,7 +67,7 @@
       },
       "LIVELAUNCH_API_URL": {
         "type": "string",
-        "description": "Default https://livelaunch.vercel.app/api/v1",
+        "description": "Default https://livelaunch.fun/api/v1. https://livelaunch.vercel.app/api/v1 remains a working alias.",
         "required": false
       },
       "LIVELAUNCH_MAX_SOL_PER_TRADE": {
